@@ -105,3 +105,6 @@ preview.html                  Browser me design ka mockup dekhne ke liye
 - Icon ka rang/gradient bhi wahi se badalta hai.
 - Asli weather chahiye toh kisi weather API (jaise OpenWeather) ki key laakar
   `ContentView.swift` ke weather widget me lagani hogi.
+
+
+Build note: GitHub Actions workflow se unsigned IPA banti hai (Actions tab > Build unsigned IPA).
