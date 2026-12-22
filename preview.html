@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Origin Launcher - Design Preview</title>
+<style>
+ body{margin:0;font-family:-apple-system,Segoe UI,sans-serif;background:#111;display:flex;justify-content:center;padding:24px}
+ .phone{width:340px;border-radius:44px;padding:22px 18px;color:#fff;background:linear-gradient(135deg,#4a3fd6,#9333d6 45%,#ec5096 75%,#fa9646);box-shadow:0 24px 60px rgba(0,0,0,.5)}
+ .pill{margin:0 auto;width:max-content;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:8px 18px;font-weight:600}
+ .clock{text-align:center;margin:18px 0 4px}.clock .t{font-size:64px;font-weight:800}
+ .widgets{display:flex;gap:10px;margin:14px 0}
+ .card{flex:1;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);border-radius:22px;padding:12px}
+ .card b{font-size:28px}
+ .search{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:10px 16px;margin-bottom:18px}
+ .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px 12px;text-align:center;font-size:11px}
+ .icon{width:58px;height:58px;margin:0 auto 5px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:26px;box-shadow:0 8px 16px rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.4);position:relative;overflow:hidden}
+ .icon:after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(255,255,255,.45),transparent 55%)}
+ .dock{margin-top:22px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.35);border-radius:28px;padding:12px;display:flex;justify-content:space-around}
+ .dock .icon{margin:0}
+ p.note{color:#ccc;text-align:center;max-width:340px}
+</style></head><body><div>
+<div class="phone">
+ <div class="pill">✨ 9:41 &nbsp;|&nbsp; 🔋 86%</div>
+ <div class="clock"><div>Tuesday, 22 December</div><div class="t">9:41</div></div>
+ <div class="widgets">
+  <div class="card">🌤️ Delhi<br><b>28°</b><br><small>Sunny</small></div>
+  <div class="card">🔋 Battery<br><b>86%</b><br><small>This iPhone</small></div>
+ </div>
+ <div class="search">🔍 Search apps</div>
+ <div class="grid" id="grid"></div>
+ <div class="dock" id="dock"></div>
+</div>
+<p class="note">Design preview only — asli app SwiftUI project me hai (iOS 14+).</p>
+</div>
+<script>
+const apps=[["Phone","📞","#34c759,#5eead4"],["Messages","💬","#34c759,#14b8a6"],["Mail","✉️","#3b82f6,#22d3ee"],["Safari","🧭","#22d3ee,#3b82f6"],["Maps","🗺️","#2dd4bf,#34c759"],["Photos","🌸","#f59e0b,#ec4899"],["Music","🎵","#ec4899,#ef4444"],["App Store","🛍️","#3b82f6,#6366f1"],["Calendar","📅","#ef4444,#f59e0b"],["Notes","📝","#facc15,#f59e0b"],["WhatsApp","💚","#34c759,#14b8a6"],["YouTube","▶️","#ef4444,#ec4899"]];
+const el=a=>`<div><div class="icon" style="background:linear-gradient(135deg,${a[2]})">${a[1]}</div>${a[0]}</div>`;
+document.getElementById("grid").innerHTML=apps.map(el).join("");
+document.getElementById("dock").innerHTML=[apps[0],apps[3],apps[1],apps[6]].map(a=>`<div class="icon" style="background:linear-gradient(135deg,${a[2]})">${a[1]}</div>`).join("");
+</script></body></html>
