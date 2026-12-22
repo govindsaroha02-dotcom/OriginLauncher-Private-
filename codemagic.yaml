@@ -1,0 +1,39 @@
+workflows:
+  ios-unsigned-ipa:
+    name: OriginLauncher unsigned IPA
+    max_build_duration: 30
+    instance_type: mac_mini_m2
+    environment:
+      xcode: latest
+    scripts:
+      - name: Restore app icon from base64
+        script: |
+          ICON="OriginLauncher/Assets.xcassets/AppIcon.appiconset/icon-1024.png"
+          if [ ! -f "$ICON" ]; then
+            python3 -c "import base64,pathlib; p=pathlib.Path('$ICON'); p.write_bytes(base64.b64decode(pathlib.Path(str(p)+'.b64.txt').read_text()))"
+          fi
+          ls -lh "$ICON"
+      - name: Build app (no signing)
+        script: |
+          xcodebuild \
+            -project OriginLauncher.xcodeproj \
+            -scheme OriginLauncher \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build
+      - name: Package unsigned IPA
+        script: |
+          APP_PATH=$(find build -name "OriginLauncher.app" -type d | head -n 1)
+          echo "App: $APP_PATH"
+          test -n "$APP_PATH"
+          mkdir -p Payload
+          cp -R "$APP_PATH" Payload/
+          zip -r OriginLauncher-unsigned.ipa Payload
+          ls -lh OriginLauncher-unsigned.ipa
+    artifacts:
+      - OriginLauncher-unsigned.ipa
